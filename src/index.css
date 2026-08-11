@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Type ---- */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* ---- Light palette: "Market Ledger" ---- */
+  --color-paper: #F3F5EC;
+  --color-paper-raised: #FBFBF5;
+  --color-ink: #172016;
+  --color-ink-soft: #4B5245;
+  --color-market: #2E6B4F;
+  --color-market-deep: #1F4A37;
+  --color-market-soft: #E4EEE4;
+  --color-mango: #E29A3C;
+  --color-mango-soft: #FBEDD8;
+  --color-tomato: #C6472E;
+  --color-tomato-soft: #F8E2DC;
+  --color-line: #DAD5C3;
+
+  /* ---- Dark palette ---- */
+  --color-paper-dark: #10150E;
+  --color-paper-raised-dark: #171D14;
+  --color-ink-dark: #ECE9DC;
+  --color-ink-soft-dark: #A9AC9C;
+  --color-market-dark: #5FBE8B;
+  --color-market-deep-dark: #3E8F68;
+  --color-market-soft-dark: #1A2B22;
+  --color-mango-dark: #F2B15C;
+  --color-mango-soft-dark: #2E2314;
+  --color-tomato-dark: #E37058;
+  --color-tomato-soft-dark: #2E1B15;
+  --color-line-dark: #29301F;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgba(23, 32, 22, 0.04), 0 8px 24px -8px rgba(23, 32, 22, 0.10);
+  --shadow-float: 0 20px 60px -20px rgba(23, 32, 22, 0.35);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background-color: var(--color-paper-dark);
+  color: var(--color-ink-dark);
+}
+
+html, body, #root {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-mango);
+  color: var(--color-ink);
+}
+
+/* Ledger paper grain texture */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(23, 32, 22, 0.05) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+.dark .paper-grain {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(236, 233, 220, 0.06) 1px, transparent 0);
+}
+
+/* Custom focus ring, consistent + accessible */
+:focus-visible {
+  outline: 2px solid var(--color-market);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.dark :focus-visible {
+  outline-color: var(--color-market-dark);
+}
+
+/* Scrollbar styling for horizontally-scrollable inner containers (e.g. DP table) */
+.ledger-scroll::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.ledger-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ledger-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-line);
+  border-radius: 999px;
+}
+.dark .ledger-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-line-dark);
+}
+
+/* Tear edge for receipt component */
+.tear-edge {
+  -webkit-mask-image: radial-gradient(circle at 8px 8px, transparent 8px, black 8.5px);
+  -webkit-mask-size: 16px 16px;
+  -webkit-mask-repeat: repeat-x;
+  -webkit-mask-position: bottom;
+  mask-image: radial-gradient(circle at 8px 8px, transparent 8px, black 8.5px);
+  mask-size: 16px 16px;
+  mask-repeat: repeat-x;
+  mask-position: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
