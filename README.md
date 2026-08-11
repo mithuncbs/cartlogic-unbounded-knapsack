@@ -8,6 +8,8 @@ combination — and quantities — of items that maximizes profit.
 Built as a university lab project. Everything runs entirely in the
 browser; there is no backend or database.
 
+## Visit:- https://knapsack-shop.vercel.app/
+
 ## Features
 
 - **Home** — plain-language explanation of the problem, the objective, and how the simulation works
